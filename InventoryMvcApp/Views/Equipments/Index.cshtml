@@ -1,0 +1,103 @@
+@model IEnumerable<InventoryMvcApp.Models.Equipment>
+
+@{
+    ViewData["Title"] = "Equipments";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Equipments</h1>
+    <a asp-action="Create" class="btn btn-primary">Create New Equipment</a>
+</div>
+
+<!-- Server-side Search / Filter -->
+<div class="card shadow-sm mb-4">
+    <div class="card-body">
+        <form asp-action="Index" method="get" class="row g-2 align-items-end">
+            <div class="col-md-5">
+                <label class="form-label">Search (Item Name or Asset Tag)</label>
+                <input type="text" name="searchString" value="@ViewData["SearchString"]" class="form-control" placeholder="e.g. Canon or LAB-PC-001" />
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Category</label>
+                <select name="categoryId" class="form-select" asp-items="@(ViewData["CategoryList"] as SelectList)">
+                    <option value="">-- All Categories --</option>
+                </select>
+            </div>
+            <div class="col-md-3 d-flex gap-2">
+                <button type="submit" class="btn btn-primary flex-grow-1">Filter</button>
+                <a asp-action="Index" class="btn btn-outline-secondary">Reset</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body table-responsive">
+        <table class="table table-hover align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>Asset Tag</th>
+                    <th>Item Name</th>
+                    <th>Brand</th>
+                    <th>Category</th>
+                    <th class="text-end">Unit Cost</th>
+                    <th class="text-center">Stock</th>
+                    <th class="text-center">Status</th>
+                    <th>Date Acquired</th>
+                    <th class="text-center">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (!Model.Any())
+                {
+                    <tr>
+                        <td colspan="9" class="text-center text-muted py-4">No equipment found. Adjust your search or add new equipment.</td>
+                    </tr>
+                }
+                else
+                {
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td><code>@item.AssetTag</code></td>
+                            <td>@item.ItemName</td>
+                            <td>@item.Brand</td>
+                            <td>@(item.Category?.Name ?? "-")</td>
+                            <td class="text-end">@item.UnitCost.ToString("N2")</td>
+                            <td class="text-center">
+                                @if (item.AvailableStock == 0)
+                                {
+                                    <span class="badge bg-danger">Out of Stock (@item.AvailableStock/@item.TotalQuantity)</span>
+                                }
+                                else if (item.AvailableStock < item.TotalQuantity)
+                                {
+                                    <span class="badge bg-warning text-dark">@item.AvailableStock / @item.TotalQuantity</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-success">@item.AvailableStock / @item.TotalQuantity</span>
+                                }
+                            </td>
+                            <td class="text-center">
+                                @if (item.IsOperational)
+                                {
+                                    <span class="badge bg-success">Operational</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-warning text-dark">Under Repair</span>
+                                }
+                            </td>
+                            <td>@item.DateAcquired.ToString("yyyy-MM-dd")</td>
+                            <td class="text-center text-nowrap">
+                                <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-info">Details</a>
+                                <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary">Edit</a>
+                                <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger">Delete</a>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

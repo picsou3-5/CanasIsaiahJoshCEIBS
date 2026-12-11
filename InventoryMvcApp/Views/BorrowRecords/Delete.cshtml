@@ -1,0 +1,58 @@
+@model InventoryMvcApp.Models.BorrowRecord
+
+@{
+    ViewData["Title"] = "Delete Borrow Record";
+}
+
+<h1 class="h3 mb-3">Delete Borrow Record</h1>
+
+<div class="row">
+    <div class="col-lg-6">
+        <div class="card shadow-sm border-danger">
+            <div class="card-header bg-danger text-white">
+                Are you sure you want to delete this borrow record?
+            </div>
+            <div class="card-body">
+                @if (!Model.IsReturned)
+                {
+                    <div class="alert alert-warning">
+                        This record is still <strong>active</strong>. Deleting it will restore
+                        <strong>@Model.Quantity</strong> unit(s) back to the equipment's available stock.
+                    </div>
+                }
+
+                <dl class="row mb-0">
+                    <dt class="col-sm-5">Borrower</dt>
+                    <dd class="col-sm-7">@(Model.Borrower?.FullName ?? "-")</dd>
+
+                    <dt class="col-sm-5">Equipment</dt>
+                    <dd class="col-sm-7">@(Model.Equipment?.ItemName ?? "-")</dd>
+
+                    <dt class="col-sm-5">Quantity</dt>
+                    <dd class="col-sm-7">@Model.Quantity</dd>
+
+                    <dt class="col-sm-5">Borrow Date</dt>
+                    <dd class="col-sm-7">@Model.BorrowDate.ToString("yyyy-MM-dd")</dd>
+
+                    <dt class="col-sm-5">Status</dt>
+                    <dd class="col-sm-7">
+                        @if (Model.IsReturned)
+                        {
+                            <span class="badge bg-secondary">Returned</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-primary">Active</span>
+                        }
+                    </dd>
+                </dl>
+
+                <form asp-action="Delete" class="mt-4">
+                    <input type="hidden" asp-for="Id" />
+                    <button type="submit" class="btn btn-danger">Delete</button>
+                    <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,56 @@
+@model InventoryMvcApp.Models.BorrowRecord
+
+@{
+    ViewData["Title"] = "Borrow Record Details";
+}
+
+<h1 class="h3 mb-3">Borrow Record Details</h1>
+
+<div class="row">
+    <div class="col-lg-6">
+        <div class="card shadow-sm">
+            <div class="card-header bg-white">
+                <strong>Record #@Model.Id</strong>
+                @if (Model.IsReturned)
+                {
+                    <span class="badge bg-secondary ms-2">Returned</span>
+                }
+                else
+                {
+                    <span class="badge bg-primary ms-2">Active</span>
+                }
+            </div>
+            <div class="card-body">
+                <dl class="row mb-0">
+                    <dt class="col-sm-5">Borrower</dt>
+                    <dd class="col-sm-7">@(Model.Borrower?.FullName ?? "-")</dd>
+
+                    <dt class="col-sm-5">Borrower ID</dt>
+                    <dd class="col-sm-7"><code>@(Model.Borrower?.IdNumber ?? "-")</code></dd>
+
+                    <dt class="col-sm-5">Equipment</dt>
+                    <dd class="col-sm-7">@(Model.Equipment?.ItemName ?? "-")</dd>
+
+                    <dt class="col-sm-5">Asset Tag</dt>
+                    <dd class="col-sm-7"><code>@(Model.Equipment?.AssetTag ?? "-")</code></dd>
+
+                    <dt class="col-sm-5">Quantity</dt>
+                    <dd class="col-sm-7">@Model.Quantity</dd>
+
+                    <dt class="col-sm-5">Borrow Date</dt>
+                    <dd class="col-sm-7">@Model.BorrowDate.ToString("yyyy-MM-dd")</dd>
+
+                    <dt class="col-sm-5">Returned</dt>
+                    <dd class="col-sm-7">@(Model.IsReturned ? "Yes" : "No")</dd>
+                </dl>
+            </div>
+            <div class="card-footer bg-white">
+                @if (!Model.IsReturned)
+                {
+                    <a asp-action="Return" asp-route-id="@Model.Id" class="btn btn-success btn-sm">Return Item</a>
+                }
+                <a asp-action="Index" class="btn btn-outline-secondary btn-sm">Back to List</a>
+            </div>
+        </div>
+    </div>
+</div>

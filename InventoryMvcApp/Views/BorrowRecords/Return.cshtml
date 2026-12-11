@@ -1,0 +1,48 @@
+@model InventoryMvcApp.Models.BorrowRecord
+
+@{
+    ViewData["Title"] = "Return Item";
+}
+
+<h1 class="h3 mb-3">Return Item</h1>
+
+<div class="row">
+    <div class="col-lg-6">
+        <div class="card shadow-sm border-success">
+            <div class="card-header bg-success text-white">
+                Confirm return of this equipment
+            </div>
+            <div class="card-body">
+                <p class="text-muted">
+                    Confirming will mark this borrow record as returned and restore
+                    <strong>@Model.Quantity</strong> unit(s) back to the available stock.
+                </p>
+
+                <dl class="row mb-0">
+                    <dt class="col-sm-5">Borrower</dt>
+                    <dd class="col-sm-7">@(Model.Borrower?.FullName ?? "-")</dd>
+
+                    <dt class="col-sm-5">Equipment</dt>
+                    <dd class="col-sm-7">@(Model.Equipment?.ItemName ?? "-") (<code>@(Model.Equipment?.AssetTag ?? "")</code>)</dd>
+
+                    <dt class="col-sm-5">Quantity</dt>
+                    <dd class="col-sm-7">@Model.Quantity</dd>
+
+                    <dt class="col-sm-5">Borrow Date</dt>
+                    <dd class="col-sm-7">@Model.BorrowDate.ToString("yyyy-MM-dd")</dd>
+
+                    <dt class="col-sm-5">Current Stock</dt>
+                    <dd class="col-sm-7">
+                        @(Model.Equipment != null ? Model.Equipment.AvailableStock.ToString() : "-") available
+                    </dd>
+                </dl>
+
+                <form asp-action="Return" class="mt-4">
+                    <input type="hidden" asp-for="Id" />
+                    <button type="submit" class="btn btn-success">Confirm Return</button>
+                    <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

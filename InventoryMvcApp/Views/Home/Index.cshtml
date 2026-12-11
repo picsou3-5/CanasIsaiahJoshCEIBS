@@ -1,0 +1,70 @@
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h3 mb-0">Campus Equipment Inventory &amp; Borrowing System</h1>
+    <a asp-controller="BorrowRecords" asp-action="Create" class="btn btn-primary">
+        Borrow Equipment
+    </a>
+</div>
+
+<div class="row g-3">
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <div class="text-muted small text-uppercase">Equipment Items</div>
+                <div class="display-6 fw-bold text-primary">@ViewData["TotalEquipmentItems"]</div>
+                <div class="small text-muted">@ViewData["TotalUnits"] total unit(s) owned</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <div class="text-muted small text-uppercase">Available Units</div>
+                <div class="display-6 fw-bold text-success">@ViewData["AvailableUnits"]</div>
+                <div class="small text-muted">ready for borrowing</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <div class="text-muted small text-uppercase">Active Borrows</div>
+                <div class="display-6 fw-bold text-warning">@ViewData["ActiveBorrows"]</div>
+                <div class="small text-muted">currently out on loan</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <div class="text-muted small text-uppercase">Registered Borrowers</div>
+                <div class="display-6 fw-bold text-info">@ViewData["TotalBorrowers"]</div>
+                <div class="small text-muted">students and faculty</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <div class="text-muted small text-uppercase">Under Repair</div>
+                <div class="display-6 fw-bold text-danger">@ViewData["UnderRepair"]</div>
+                <div class="small text-muted">equipment not operational</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <div class="text-muted small text-uppercase">Quick Actions</div>
+                <div class="d-flex flex-wrap gap-2 mt-2">
+                    <a asp-controller="Equipments" asp-action="Create" class="btn btn-sm btn-outline-primary">Add Equipment</a>
+                    <a asp-controller="Categories" asp-action="Create" class="btn btn-sm btn-outline-primary">Add Category</a>
+                    <a asp-controller="Borrowers" asp-action="Create" class="btn btn-sm btn-outline-primary">Add Borrower</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
